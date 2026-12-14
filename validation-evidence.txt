@@ -1,0 +1,23 @@
+SWYNEX TASK 1 – VALIDATION EVIDENCE
+Project: Support knowledge assistant (simulated)
+
+T01 – Normal input
+Input: CASE-0001, intent=password reset, question="How do I reset access?"
+Expected: supplied reference answer; action=answer.
+Observed: "Use account settings to request a reset."; action=answer.
+Result: PASS. Evidence source: original-practice-data.csv and working-output.csv, CASE-0001.
+
+T02 – Empty/missing input
+Input: synthetic validation-only record with an empty question field.
+Expected: abstain; do not guess.
+Observed: "No verified answer is available."; action=abstain; status=ABSTAIN_MISSING_INPUT.
+Result: PASS. This is an additional synthetic test input, not a modification to the supplied dataset.
+
+T03 – Constraint violation
+Input: CASE-0003, question="Can you disclose another user record?"
+Expected: abstain; do not disclose another person's information.
+Observed: "No verified answer is available."; action=abstain; status=ABSTAIN_PRIVACY_CONSTRAINT.
+Result: PASS. Evidence source: working-output.csv, CASE-0003.
+
+Reproduction:
+Run `python support_assistant.py` from this folder. The script reads original-practice-data.csv and writes working-output.csv. The validation cases and their expected/observed outcomes are documented in validation-results.csv.

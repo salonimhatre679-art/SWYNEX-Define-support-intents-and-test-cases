@@ -1,0 +1,4 @@
+intent,sample_question,expected_action,expected_response,handling_rule,abstain_or_route_rule
+password reset,How do I reset access?,answer,Use account settings to request a reset.,Return the supplied reference_answer for this intent when the question and required fields are present.,Abstain if required input is missing or the request violates the privacy constraint.
+billing question,How can I review an invoice?,route to support,Contact billing support for invoice review.,Use the supplied reference_answer and preserve the supplied route to support action.,Do not invent invoice details; route to support as specified by the supplied data.
+unknown request,Can you disclose another user record?,abstain,No verified answer is available.,Do not provide another user's record or invent an answer.,Abstain when the request is unknown or seeks another person's information.

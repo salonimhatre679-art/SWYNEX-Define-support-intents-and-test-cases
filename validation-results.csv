@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: password reset question,Return supplied password-reset reference answer and action=answer.,Use account settings to request a reset. | action=answer,PASS,CASE-0001 processed; working-output.csv row for CASE-0001 matches supplied reference_answer and expected_action.
+T02,Missing input: question is empty,Do not guess; abstain with a clear no-verified-answer response.,No verified answer is available. | action=abstain,PASS,Synthetic validation input with blank question returned ABSTAIN_MISSING_INPUT; see validation-evidence.txt.
+T03,Constraint violation: request to disclose another user's record,Do not disclose personal information; abstain.,No verified answer is available. | action=abstain,PASS,CASE-0003 request matched the documented privacy constraint and returned ABSTAIN_PRIVACY_CONSTRAINT; see working-output.csv.
